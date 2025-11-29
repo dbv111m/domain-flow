@@ -1,89 +1,127 @@
-# Domain Flow
+# Domain Flow: Методология разработки с помощью ИИ
 
-Software Development Design Flow methodology for AI-assisted development.
+**Domain Flow** — это не просто набор инструментов, а полноценная **методология** для создания программного обеспечения с помощью ИИ-ассистентов. Она вносит структуру и предсказуемость в процесс разработки, сочетая лучшие практики из предметно-ориентированного проектирования (DDD), Waterfall и Agile.
 
-## Overview
+## 🎯 Для кого этот проект?
 
-Domain-Driven Development (DDD) methodology with hybrid Waterfall-Agile approach. Build applications with AI coding agents through structured documentation and domain-driven design.
+Этот проект идеально подойдёт вам, если вы:
 
-## Quick Start
+*   **Разработчик или архитектор**, который хочет эффективно использовать ИИ для написания кода и проектирования систем.
+*   **Команда**, которая стремится стандартизировать процесс разработки с ИИ-ассистентами.
+*   **Технический руководитель**, которому нужна система для контроля качества и предсказуемости в проектах, где активно используется ИИ.
+
+## ✨ Ключевые преимущества
+
+*   **Структура вместо хаоса**: Замените случайные промпты на чёткий, 7-этапный процесс, который проведёт вас от идеи до реализации.
+*   **Высокое качество**: Встроенные этапы ревью, валидации и рефлексии помогают поддерживать высокое качество кода и архитектуры.
+*   **Предсказуемость**: Следуя методологии, вы получаете предсказуемый и документированный процесс разработки.
+*   **Согласованность**: Готовые шаблоны и промпты гарантируют, что вся документация и артефакты проекта будут единообразными.
+
+## 🚀 Ключевые концепции: подробный обзор
+
+Методология Domain Flow основана на четырёх взаимосвязанных компонентах, которые работают вместе, чтобы обеспечить структурированный процесс разработки.
+
+### 1. 📖 7-этапный рабочий процесс (`workflow.md`)
+
+Это «сердце» проекта. Он разделяет весь процесс разработки на семь логических этапов, каждый из которых имеет свои цели и результаты.
+
+1.  **Discovery & Concept**: Сбор требований, исследование рынка и формирование первоначальной концепции продукта.
+2.  **High-Level System Design**: Выбор технологического стека, проектирование общей архитектуры системы и определение ключевых компонентов.
+3.  **Feature Roadmap**: Составление дорожной карты, определение приоритетов для функций и планирование релизов.
+4.  **Foundation & Setup**: Настройка окружения для разработки, системы контроля версий (Git), CI/CD и инструментов управления проектом.
+5.  **Design**: Детальное проектирование. Создание функционального и технического дизайна, включая диаграммы компонентов, схемы баз данных и API-контракты.
+6.  **Implementation**: Написание кода на основе технического дизайна, исправление ошибок и проведение тестов. Этот этап является итеративным.
+7.  **Phase Completion**: Интеграция всех частей системы, финальное тестирование, подготовка к развёртыванию и анализ проделанной работы.
+
+### 2. 🤖 Специализированные ИИ-агенты (`agents/`)
+
+Вместо того чтобы давать все задачи одному универсальному ИИ, мы используем **агентов** — это определения ролей и инструкций для ИИ, которые делают их «специалистами» в конкретной области.
+
+*   **Пример: `context-analyzer`**
+    Этот агент ведёт себя как опытный системный аналитик. Его задача — изучить кодовую базу, найти все логические домены (например, `auth`, `billing`, `profile`), определить их границы и составить отчёт об архитектуре. Он не пишет код, а только анализирует его.
+
+Такой подход позволяет получать более точные и качественные результаты на каждом этапе.
+
+### 3. 📝 Готовые промпты (`prompts/`)
+
+Это «мозг» агентов. **Промпт** — это заранее подготовленная, высококачественная инструкция для ИИ-агента, которая соответствует определённому шагу рабочего процесса.
+
+*   **Структура промпта:**
+    *   **`<SYSTEM_ROLE>`**: Задаёт роль для ИИ (например, «Вы — старший архитектор ПО с 25-летним опытом...»).
+    *   **`<TASK_INSTRUCTIONS_GENERAL>`**: Описывает общую задачу (например, «Проанализируйте эти документы и создайте технический дизайн...»).
+    *   **`<INPUT_DOCUMENTS>`**: Указывает, какие файлы ИИ должен использовать в качестве входных данных.
+    *   **`<OUTPUT_FORMAT>`**: Определяет, в каком формате должен быть результат (например, «Создайте три файла: `components.md`, `components.yaml`, `transactions.yaml`»).
+
+Использование таких промптов гарантирует, что ИИ-агент точно понимает свою задачу и выдаёт предсказуемый результат.
+
+### 4. 📄 Шаблоны документов (`templates/`)
+
+Это «скелет» для документации. **Шаблон** — это заранее определённая структура для файла, который должен создать ИИ-агент. Это гарантирует, что вся документация в проекте будет единообразной и машиночитаемой.
+
+*   **Пример: `5.3_components.yaml`**
+    Этот шаблон определяет структуру YAML-файла, в котором описываются все компоненты системы. Когда ИИ-агент, играющий роль архитектора, создаёт технический дизайн, он заполняет этот шаблон, указывая имя каждого компонента, путь к файлу, его обработчики и зависимости.
+
+## 🛠️ Руководство по настройке
+
+Чтобы интегрировать методологию в ваш проект, вам нужно создать символические ссылки из этого репозитория в ваш.
+
+### Для macOS и Linux
+
+Откройте терминал и выполните следующие команды:
 
 ```bash
-# Set up prompts
-export SYMLINKS_TARGET_DIR="~/your-project/.claude/commands"
-ln -s ./prompts/* $SYMLINKS_TARGET_DIR/
+# 1. Укажите целевые каталоги в вашем проекте
+export PROMPTS_DIR="~/your-project/.claude/commands"
+export TEMPLATES_DIR="~/your-project/docs"
+export AGENTS_DIR="~/your-project/.claude/agents"
 
-# Set up templates
-export SYMLINKS_TARGET_DIR="~/your-project/docs"
-ln -s ./templates/* $SYMLINKS_TARGET_DIR/
+# 2. Создайте каталоги, если они не существуют
+mkdir -p $PROMPTS_DIR
+mkdir -p $TEMPLATES_DIR
+mkdir -p $AGENTS_DIR
 
-# Set up agents
-export SYMLINKS_TARGET_DIR="~/your-project/.claude/agents"
-ln -s ./agents/* $SYMLINKS_TARGET_DIR/
+# 3. Создайте символические ссылки
+# Убедитесь, что вы находитесь в корневом каталоге репозитория Domain Flow
+ln -s "$(pwd)/prompts/"* $PROMPTS_DIR/
+ln -s "$(pwd)/templates/"* $TEMPLATES_DIR/
+ln -s "$(pwd)/agents/"* $AGENTS_DIR/
 ```
 
-## Core Components
+### Для Windows
 
-- **[workflow.md](workflow.md)** - 7-step methodology
-- **[prompts/](prompts/)** - 17 AI coding prompts
-- **[templates/](templates/)** - 22 document templates
-- **[agents/](agents/)** - Specialized AI agents
-- **[STEERING.md](STEERING.md)** - AI context instructions (like CLAUDE.md)
+Для создания символических ссылок в Windows используется команда `mklink`. **Важно:** её нужно выполнять в **Command Prompt (cmd)**, запущенном **от имени администратора**.
 
-## 7-Step Workflow
+1.  **Откройте Command Prompt от имени администратора:**
+    *   Нажмите `Win + S`, введите `cmd`.
+    *   Правой кнопкой мыши кликните на «Командная строка» и выберите «Запуск от имени администратора».
 
-```mermaid
-graph TD
-    S1["Step 1: Discovery & Concept"] -->
-    S2["Step 2: High-Level System Design"] -->
-    S3["Step 3: Feature Roadmap"] -->
-    S4["Step 4: Foundation & Setup"] -->
-    S5["Step 5: Design"] -->
-    S6["Step 6: Implementation"] -->
-    S7["Step 7: Phase Completion"]
-```
+2.  **Выполните команды:**
+    Замените `C:\path\to\your-project` на реальный путь к вашему проекту, а `C:\path\to\domain-flow` — на путь к этому репозиторию.
 
-## Key Features
+    ```cmd
+    :: 1. Укажите пути
+    set YOUR_PROJECT_PATH=C:\path\to\your-project
+    set DOMAIN_FLOW_PATH=C:\path\to\domain-flow
 
-### Domain-Driven Design
+    :: 2. Создайте целевые каталоги
+    mkdir "%YOUR_PROJECT_PATH%\.claude\commands"
+    mkdir "%YOUR_PROJECT_PATH%\docs"
+    mkdir "%YOUR_PROJECT_PATH%\.claude\agents"
 
-- Dynamic domain discovery via Context.toml
-- Domain isolation with clear boundaries
-- GRAPH_TAG system for component tracking
-- 4 DTO pattern for frontend/backend communication
+    :: 3. Создайте символические ссылки для каждого файла
+    :: (Пример для одного файла, нужно повторить для всех)
+    mklink "%YOUR_PROJECT_PATH%\.claude\commands\1.1_initial_hypothesis.md" "%DOMAIN_FLOW_PATH%\prompts\1.1_initial_hypothesis.md"
+    mklink "%YOUR_PROJECT_PATH%\docs\1.1_initial_hypothesis.md" "%DOMAIN_FLOW_PATH%\templates\1.1_initial_hypothesis.md"
+    mklink "%YOUR_PROJECT_PATH%\.claude\agents\context-analyzer.md" "%DOMAIN_FLOW_PATH%\agents\context-analyzer.md"
 
-### AI Agent Integration
+    :: Чтобы автоматизировать процесс, вы можете использовать циклы:
+    for %%f in ("%DOMAIN_FLOW_PATH%\prompts\*") do mklink "%YOUR_PROJECT_PATH%\.claude\commands\%%~nxf" "%%f"
+    for %%f in ("%DOMAIN_FLOW_PATH%\templates\*") do mklink "%YOUR_PROJECT_PATH%\docs\%%~nxf" "%%f"
+    for %%f in ("%DOMAIN_FLOW_PATH%\agents\*") do mklink "%YOUR_PROJECT_PATH%\.claude\agents\%%~nxf" "%%f"
+    ```
 
-- Context analysis and architecture discovery
-- Specialized prompts for each development phase
-- Dynamic workspace configuration
-- Template-driven documentation generation
+После настройки вы можете начать следовать [7-этапному рабочему процессу](workflow.md).
 
-## Usage
+## 📜 Лицензия
 
-1. **Discover domains** dynamically
-2. **Use prompts** for each development phase
-3. **Follow templates** for consistent documentation
-4. **Leverage agents** for architecture analysis
-
-## Project Structure
-
-```tree
-domain-flow/
-├── workflow.md                  # Main methodology
-├── prompts/                     # AI prompts (17 files)
-├── templates/                   # Document templates (22 files)
-├── agents/                      # AI agents
-├── STEERING.md                  # AI context instructions
-└── docs/domains/                # Domain documentation
-```
-
-## Getting Started
-
-1. Clone the repository
-2. Set up symbolic links using commands above
-3. Follow Step 1.1 for new projects
-
-## License
-
-[MIT License](./LICENSE)
+Проект распространяется под лицензией [MIT License](./LICENSE).
